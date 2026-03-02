@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Finance Lobby</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --teal:#045d63;
+  --teal-mid:#118f8c;
+  --teal-light:#1ab5b0;
+  --gold:#f7ab42;
+  --amber:#ce781b;
+  --mint:#eff8f7;
+  --cream:#fbf8f3;
+  --dark:#0d1f22;
+  --gray:#64748b;
+  --light-gray:#94a3b8;
+  --border:#e2e8f0;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:#fff;color:#0d1f22;line-height:1.6;overflow-x:hidden}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:rgba(255,255,255,0.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(4,93,99,0.08)}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-logo svg{width:36px;height:36px}
+.nav-brand{font-weight:700;font-size:17px;color:var(--dark)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{color:var(--gray);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--teal)}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.btn-login{background:transparent;border:none;color:var(--gray);font-size:14px;font-weight:500;cursor:pointer;font-family:'Poppins',sans-serif;padding:8px 16px}
+.btn-nav{background:linear-gradient(135deg,var(--teal),var(--teal-mid));color:#fff;border:none;padding:10px 24px;border-radius:50px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;transition:opacity .2s,transform .2s}
+.btn-nav:hover{opacity:.9;transform:translateY(-1px)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;padding:100px 48px 60px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(160deg,#ffffff 0%,#eff8f7 40%,#d4f0ee 70%,#b8e8e6 100%)}
+.hero-blob1{position:absolute;top:-120px;right:-80px;width:520px;height:520px;background:radial-gradient(circle,rgba(4,93,99,0.12) 0%,transparent 70%);pointer-events:none}
+.hero-blob2{position:absolute;bottom:-100px;left:-60px;width:400px;height:400px;background:radial-gradient(circle,rgba(247,171,66,0.1) 0%,transparent 70%);pointer-events:none}
+.hero-grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(4,93,99,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(4,93,99,0.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.hero-inner{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;position:relative;z-index:2}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(4,93,99,0.08);border:1px solid rgba(4,93,99,0.15);padding:6px 14px;border-radius:50px;font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--teal);text-transform:uppercase;margin-bottom:28px}
+.eyebrow-dot{width:6px;height:6px;background:var(--teal-light);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-size:62px;font-weight:800;line-height:1.06;color:var(--dark);margin-bottom:24px}
+.hero h1 span{background:linear-gradient(135deg,var(--teal),var(--teal-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:17px;color:var(--gray);max-width:460px;line-height:1.75;margin-bottom:40px;font-weight:400}
+.hero-ctas{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.btn-primary-lg{background:linear-gradient(135deg,var(--teal),var(--teal-mid));color:#fff;border:none;padding:15px 30px;border-radius:50px;font-size:15px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;transition:transform .2s,box-shadow .2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 32px rgba(4,93,99,0.25)}
+.btn-primary-lg:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(4,93,99,0.35)}
+.btn-ghost-lg{background:transparent;color:var(--teal);border:1.5px solid rgba(4,93,99,0.3);padding:14px 28px;border-radius:50px;font-size:15px;font-weight:500;cursor:pointer;font-family:'Poppins',sans-serif;transition:border-color .2s,background .2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-ghost-lg:hover{border-color:var(--teal);background:rgba(4,93,99,0.04)}
+.hero-micro{font-size:12px;color:var(--light-gray)}
+.hero-stats{display:flex;gap:0;margin-top:48px;padding-top:40px;border-top:1px solid rgba(4,93,99,0.12)}
+.hstat{flex:1;padding-right:28px;margin-right:28px;border-right:1px solid rgba(4,93,99,0.12)}
+.hstat:last-child{border:none;margin:0;padding:0}
+.hstat-num{font-size:36px;font-weight:800;color:var(--teal);line-height:1}
+.hstat-label{font-size:13px;color:var(--gray);margin-top:4px;font-weight:400}
+.hero-visual{position:relative}
+.hero-card-main{background:#fff;border-radius:20px;box-shadow:0 24px 64px rgba(4,93,99,0.15);padding:24px;border:1px solid rgba(4,93,99,0.08)}
+.hcard-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.hcard-title{font-size:13px;font-weight:600;color:var(--dark)}
+.hcard-badge{background:linear-gradient(135deg,var(--teal),var(--teal-mid));color:#fff;font-size:10px;font-weight:600;padding:3px 10px;border-radius:20px}
+.hcard-row{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-radius:10px;margin-bottom:6px;background:#f8fafc;transition:background .2s}
+.hcard-row:first-of-type{background:rgba(4,93,99,0.06);border:1px solid rgba(4,93,99,0.1)}
+.hcard-row-label{font-size:12px;color:var(--gray);font-weight:400}
+.hcard-row-val{font-size:13px;font-weight:600;color:var(--dark)}
+.val-teal{color:var(--teal)}
+.val-gold{color:var(--amber)}
+.hero-card-float{position:absolute;top:-24px;right:-20px;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 12px 40px rgba(4,93,99,0.12);border:1px solid rgba(4,93,99,0.08);min-width:160px}
+.hcf-label{font-size:10px;font-weight:600;color:var(--light-gray);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.hcf-val{font-size:22px;font-weight:800;color:var(--teal)}
+.hcf-sub{font-size:11px;color:var(--gray);margin-top:2px}
+.hero-card-float2{position:absolute;bottom:-20px;left:-16px;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 12px 40px rgba(247,171,66,0.15);border:1px solid rgba(247,171,66,0.15);min-width:140px}
+.hcf2-label{font-size:10px;font-weight:600;color:var(--light-gray);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.hcf2-val{font-size:20px;font-weight:800;color:var(--amber)}
+.hcf2-sub{font-size:11px;color:var(--gray);margin-top:2px}
+
+/* ── HOW IT WORKS ── */
+.how{padding:100px 48px;background:#fff}
+.sec{max-width:1200px;margin:0 auto}
+.sec-eyebrow{font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);text-align:center;margin-bottom:14px}
+.sec-h2{font-size:44px;font-weight:700;text-align:center;color:var(--dark);line-height:1.15;margin-bottom:12px}
+.sec-sub{font-size:16px;color:var(--gray);text-align:center;max-width:560px;margin:0 auto 64px;font-weight:400}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step-card{border:1px solid var(--border);border-radius:20px;padding:36px 32px;background:#fff;transition:box-shadow .3s,transform .3s;position:relative;overflow:hidden}
+.step-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--teal-light))}
+.step-card:hover{box-shadow:0 16px 48px rgba(4,93,99,0.1);transform:translateY(-4px)}
+.step-num-wrap{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.step-num{width:40px;height:40px;background:linear-gradient(135deg,var(--teal),var(--teal-mid));color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;flex-shrink:0}
+.step-num-label{font-size:11px;font-weight:600;color:var(--light-gray);text-transform:uppercase;letter-spacing:.08em}
+.step-card h3{font-size:19px;font-weight:700;color:var(--dark);margin-bottom:12px;line-height:1.3}
+.step-card p{font-size:14px;color:var(--gray);line-height:1.7}
+.step-mockup{margin-top:24px;background:#f8fafc;border-radius:12px;padding:14px;border:1px solid var(--border)}
+.sm-bar{display:flex;gap:5px;margin-bottom:10px;align-items:center}
+.sm-dot{width:8px;height:8px;border-radius:50%}
+.sm-dot.r{background:#ff5f57}.sm-dot.y{background:#ffbd2e}.sm-dot.g{background:#28c840}
+.sm-url{font-size:10px;color:#94a3b8;margin-left:6px;font-weight:400}
+.sm-line{height:7px;background:#e2e8f0;border-radius:4px;margin-bottom:6px}
+.sm-line.t{background:rgba(4,93,99,0.18)}
+.how-stats-row{display:flex;justify-content:center;gap:0;margin-top:64px;background:linear-gradient(135deg,var(--teal),var(--teal-mid));border-radius:20px;overflow:hidden}
+.how-stat{flex:1;padding:36px 32px;text-align:center;border-right:1px solid rgba(255,255,255,0.12)}
+.how-stat:last-child{border:none}
+.how-stat-num{font-size:38px;font-weight:800;color:#fff;line-height:1}
+.how-stat-label{font-size:13px;color:rgba(255,255,255,0.7);margin-top:6px;font-weight:400}
+.how-cta{text-align:center;margin-top:48px}
+
+/* ── PRESS ── */
+.press{background:var(--cream);padding:52px 48px}
+.press-label{font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--light-gray);text-align:center;margin-bottom:28px}
+.press-logos{display:flex;justify-content:center;align-items:center;gap:52px;flex-wrap:wrap}
+.press-logo{font-size:17px;font-weight:700;color:#b0b8c4;letter-spacing:-.3px;font-family:'Poppins',sans-serif}
+
+/* ── TARGETS ── */
+.targets{padding:100px 48px;background:linear-gradient(160deg,var(--dark) 0%,#0a2a2e 50%,#0d3338 100%);position:relative;overflow:hidden}
+.targets-blob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:800px;height:800px;background:radial-gradient(circle,rgba(17,143,140,0.08) 0%,transparent 65%);pointer-events:none}
+.targets .sec-eyebrow{color:var(--gold)}
+.targets .sec-h2{color:#fff}
+.targets .sec-sub{color:rgba(255,255,255,0.5)}
+.target-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:60px;position:relative;z-index:2}
+.tcard{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:24px;padding:36px;transition:border-color .3s,transform .3s,background .3s}
+.tcard:hover{border-color:rgba(17,143,140,0.35);transform:translateY(-5px);background:rgba(255,255,255,0.07)}
+.tcard.featured{background:rgba(4,93,99,0.2);border-color:rgba(17,143,140,0.3)}
+.tcard-icon{width:44px;height:44px;background:rgba(255,255,255,0.06);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;border:1px solid rgba(255,255,255,0.1)}
+.tcard-icon svg{width:22px;height:22px;stroke:var(--teal-light);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tcard-label{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-light);margin-bottom:10px}
+.tcard h3{font-size:21px;font-weight:700;color:#fff;margin-bottom:12px;line-height:1.3}
+.tcard p{font-size:14px;color:rgba(255,255,255,0.5);line-height:1.7;margin-bottom:24px}
+.tcard-divider{height:1px;background:rgba(255,255,255,0.07);margin-bottom:24px}
+.tcard-features{list-style:none;margin-bottom:32px}
+.tcard-features li{font-size:13px;color:rgba(255,255,255,0.55);padding:9px 0;display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid rgba(255,255,255,0.05)}
+.tcard-features li:last-child{border:none}
+.tcheck{color:var(--teal-light);flex-shrink:0;margin-top:1px}
+.tcheck svg{width:14px;height:14px;stroke:var(--teal-light);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.btn-teal-outline{width:100%;padding:13px;border:1px solid rgba(255,255,255,0.15);background:transparent;color:#fff;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;transition:border-color .2s,background .2s}
+.btn-teal-outline:hover{border-color:rgba(255,255,255,0.4);background:rgba(255,255,255,0.04)}
+.btn-teal-fill{width:100%;padding:13px;background:linear-gradient(135deg,var(--teal),var(--teal-mid));color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(4,93,99,0.4)}
+.btn-teal-fill:hover{opacity:.9;transform:translateY(-1px)}
+
+/* ── HIGHLIGHTS ── */
+.highlights{padding:100px 48px;background:linear-gradient(160deg,#fff 0%,var(--mint) 60%,#d8f1ef 100%)}
+.hl-intro{text-align:center;margin-bottom:64px}
+.hl-intro .sec-eyebrow{text-align:center}
+.hl-intro .sec-h2{text-align:center}
+.hl-intro p{font-size:16px;color:var(--gray);line-height:1.8;max-width:600px;margin:16px auto 0;font-weight:400}
+.hl-cards-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:40px}
+.hl-card{background:#fff;border-radius:20px;padding:28px 24px;box-shadow:0 2px 20px rgba(4,93,99,0.06);border:1px solid rgba(4,93,99,0.07);transition:box-shadow .3s,transform .3s;display:flex;flex-direction:column}
+.hl-card:hover{box-shadow:0 10px 36px rgba(4,93,99,0.12);transform:translateY(-4px)}
+.hl-card-icon{width:44px;height:44px;background:linear-gradient(135deg,rgba(4,93,99,0.08),rgba(17,143,140,0.12));border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;border:1px solid rgba(4,93,99,0.1)}
+.hl-card-icon svg{width:20px;height:20px;stroke:var(--teal);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hl-card h4{font-size:15px;font-weight:700;color:var(--dark);margin-bottom:8px}
+.hl-card p{font-size:13px;color:var(--gray);line-height:1.65;flex:1}
+.hl-stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.hl-stat-card{background:linear-gradient(135deg,var(--teal),var(--teal-mid));border-radius:20px;padding:28px 32px;display:flex;align-items:center;gap:20px}
+.hl-stat-card.light{background:#fff;border:1px solid rgba(4,93,99,0.1);box-shadow:0 2px 16px rgba(4,93,99,0.06)}
+.hl-stat-icon{width:44px;height:44px;background:rgba(255,255,255,0.15);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hl-stat-card.light .hl-stat-icon{background:rgba(4,93,99,0.07)}
+.hl-stat-icon svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hl-stat-card.light .hl-stat-icon svg{stroke:var(--teal)}
+.hl-stat-text strong{display:block;font-size:22px;font-weight:800;color:#fff;line-height:1}
+.hl-stat-card.light .hl-stat-text strong{color:var(--teal)}
+.hl-stat-text span{font-size:13px;color:rgba(255,255,255,0.7);margin-top:4px;display:block;line-height:1.5}
+.hl-stat-card.light .hl-stat-text span{color:var(--gray)}
+
+/* ── PRICING ── */
+.pricing{padding:100px 48px;background:linear-gradient(160deg,var(--dark) 0%,#0a2a2e 100%);position:relative;overflow:hidden}
+.pricing::before{content:'';position:absolute;top:0;right:0;width:500px;height:500px;background:radial-gradient(circle,rgba(247,171,66,0.06) 0%,transparent 70%)}
+.pricing .sec-eyebrow{color:var(--gold)}
+.pricing .sec-h2{color:#fff}
+.pricing .sec-sub{color:rgba(255,255,255,0.45)}
+.pricing-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:60px;position:relative;z-index:2}
+.pcard{border-radius:24px;padding:36px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.04);position:relative}
+.pcard.featured{background:#fff;border-color:#fff;box-shadow:0 32px 80px rgba(0,0,0,0.3)}
+.pcard-plan{font-size:13px;font-weight:600;color:rgba(255,255,255,0.45);margin-bottom:6px}
+.pcard.featured .pcard-plan{color:var(--gray)}
+.pcard-badge{display:inline-block;background:var(--gold);color:#0d1f22;font-size:10px;font-weight:700;padding:4px 12px;border-radius:20px;margin-bottom:12px;letter-spacing:.05em}
+.pcard-price{font-size:40px;font-weight:800;color:#fff;line-height:1;margin-bottom:4px}
+.pcard.featured .pcard-price{color:var(--dark)}
+.pcard-period{font-size:15px;font-weight:400;color:rgba(255,255,255,0.4)}
+.pcard.featured .pcard-period{color:var(--gray)}
+.pcard-desc{font-size:13px;color:rgba(255,255,255,0.4);margin:16px 0 24px;line-height:1.65}
+.pcard.featured .pcard-desc{color:var(--gray)}
+.btn-p-outline{width:100%;padding:13px;border:1px solid rgba(255,255,255,0.15);background:transparent;color:#fff;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;transition:border-color .2s}
+.btn-p-outline:hover{border-color:rgba(255,255,255,0.4)}
+.btn-p-fill{width:100%;padding:13px;background:linear-gradient(135deg,var(--teal),var(--teal-mid));color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;box-shadow:0 8px 24px rgba(4,93,99,0.3)}
+.pcard-divider{height:1px;background:rgba(255,255,255,0.07);margin:28px 0}
+.pcard.featured .pcard-divider{background:#e2e8f0}
+.pcard-feat-label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:16px}
+.pcard.featured .pcard-feat-label{color:#94a3b8}
+.pcard-feats{list-style:none}
+.pcard-feats li{font-size:13px;color:rgba(255,255,255,0.5);padding:8px 0;display:flex;gap:10px;align-items:center;border-bottom:1px solid rgba(255,255,255,0.05)}
+.pcard-feats li:last-child{border:none}
+.pcard.featured .pcard-feats li{color:#475569;border-bottom-color:#f1f5f9}
+.pcheck{color:var(--teal-light)}
+.pcheck svg{width:14px;height:14px;stroke:var(--teal-light);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.pcard.featured .pcheck svg{stroke:var(--teal)}
+
+/* ── REVIEWS ── */
+.reviews{padding:100px 48px;background:#fff;position:relative;overflow:hidden}
+.reviews::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(4,93,99,0.04) 0%,transparent 70%)}
+.reviews-badge{display:inline-flex;align-items:center;gap:8px;background:var(--mint);border:1px solid rgba(4,93,99,0.15);padding:7px 18px;border-radius:50px;font-size:12px;color:var(--teal);font-weight:600;width:fit-content;margin:0 auto 48px;position:relative;z-index:1}
+.reviews-badge svg{width:13px;height:13px;stroke:var(--teal);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.reviews-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:18px;margin-bottom:18px}
+.reviews-grid2{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:18px}
+.rcard{border-radius:20px;padding:28px;transition:transform .3s,box-shadow .3s}
+.rcard:hover{transform:translateY(-3px)}
+.rcard.dark{background:linear-gradient(135deg,var(--teal),#0a3a3e);color:#fff}
+.rcard.light{background:#f8fafc;border:1px solid var(--border)}
+.rcard.gold{background:linear-gradient(135deg,#fef3e2,#fff8ed);border:1px solid rgba(247,171,66,0.2)}
+.rcard-company{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+.rcard.dark .rcard-company{color:rgba(255,255,255,0.5)}
+.rcard.light .rcard-company{color:var(--gray)}
+.rcard.gold .rcard-company{color:var(--amber)}
+.rcard-stars{display:flex;gap:3px;margin-bottom:14px}
+.star{width:13px;height:13px;fill:var(--gold)}
+.star.dk{fill:rgba(255,255,255,0.9)}
+.rcard-quote{font-size:14px;line-height:1.75;margin-bottom:20px;font-style:italic}
+.rcard.dark .rcard-quote{color:rgba(255,255,255,0.82)}
+.rcard.light .rcard-quote,.rcard.gold .rcard-quote{color:#334155}
+.rcard-author{font-size:13px;font-weight:700}
+.rcard.dark .rcard-author{color:#fff}
+.rcard.light .rcard-author,.rcard.gold .rcard-author{color:var(--dark)}
+.rcard-role{font-size:11px;margin-top:2px}
+.rcard.dark .rcard-role{color:rgba(255,255,255,0.45)}
+.rcard.light .rcard-role,.rcard.gold .rcard-role{color:var(--gray)}
+.rcard.stat-card{background:linear-gradient(160deg,#f0faf9,var(--mint));border:1px solid rgba(4,93,99,0.12);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px 20px}
+.rcard-stat-num{font-size:44px;font-weight:800;color:var(--teal);line-height:1;margin-bottom:6px}
+.rcard-stat-label{font-size:12px;color:var(--gray);line-height:1.5}
+
+/* ── FINAL CTA ── */
+.final-cta{padding:0 48px 100px;background:#fff}
+.final-cta-inner{background:linear-gradient(135deg,var(--dark) 0%,#0a2a2e 40%,#0d3f45 100%);border-radius:32px;padding:80px;text-align:center;position:relative;overflow:hidden}
+.cta-blob1{position:absolute;top:-80px;left:-80px;width:300px;height:300px;background:radial-gradient(circle,rgba(247,171,66,0.12) 0%,transparent 70%)}
+.cta-blob2{position:absolute;bottom:-80px;right:-80px;width:350px;height:350px;background:radial-gradient(circle,rgba(17,143,140,0.15) 0%,transparent 70%)}
+.cta-grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:48px 48px}
+.cta-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(247,171,66,0.12);border:1px solid rgba(247,171,66,0.2);padding:6px 16px;border-radius:50px;font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;margin-bottom:28px;position:relative;z-index:2}
+.final-cta h2{font-size:52px;font-weight:800;color:#fff;line-height:1.1;margin-bottom:20px;position:relative;z-index:2}
+.final-cta h2 span{background:linear-gradient(135deg,var(--teal-light),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.final-cta p{font-size:17px;color:rgba(255,255,255,0.55);max-width:500px;margin:0 auto 44px;position:relative;z-index:2;line-height:1.75;font-weight:400}
+.final-cta-btns{display:flex;gap:16px;justify-content:center;margin-bottom:24px;position:relative;z-index:2}
+.btn-cta-white{background:#fff;color:var(--teal);border:none;padding:16px 34px;border-radius:50px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Poppins',sans-serif;display:flex;align-items:center;gap:8px;box-shadow:0 8px 32px rgba(255,255,255,0.15);transition:transform .2s,box-shadow .2s}
+.btn-cta-white:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(255,255,255,0.25)}
+.btn-cta-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.2);padding:15px 32px;border-radius:50px;font-size:15px;font-weight:500;cursor:pointer;font-family:'Poppins',sans-serif;transition:border-color .2s}
+.btn-cta-ghost:hover{border-color:rgba(255,255,255,0.5)}
+.final-micro{font-size:12px;color:rgba(255,255,255,0.3);position:relative;z-index:2}
+.cta-trust{display:flex;justify-content:center;align-items:center;gap:32px;margin-top:48px;padding-top:40px;border-top:1px solid rgba(255,255,255,0.07);position:relative;z-index:2}
+.cta-trust-item{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,0.4)}
+.cta-trust-item svg{width:16px;height:16px;stroke:var(--teal-light);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── RESOURCES ── */
+.resources{padding:80px 48px;background:var(--mint)}
+.res-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px}
+.res-card{background:#fff;border-radius:18px;padding:28px;border:1px solid rgba(4,93,99,0.08);transition:box-shadow .3s,transform .3s;cursor:pointer}
+.res-card:hover{box-shadow:0 10px 36px rgba(4,93,99,0.1);transform:translateY(-3px)}
+.res-icon{width:42px;height:42px;background:rgba(4,93,99,0.07);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.res-icon svg{width:20px;height:20px;stroke:var(--teal);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.res-card h4{font-size:15px;font-weight:700;color:var(--dark);margin-bottom:6px}
+.res-card p{font-size:13px;color:var(--gray);line-height:1.55}
+.res-arrow{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--teal);margin-top:16px}
+.res-arrow svg{width:14px;height:14px;stroke:var(--teal);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── FOOTER ── */
+footer{background:#05191b;padding:64px 48px 32px}
+.footer-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,0.06)}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.footer-logo-mark{width:32px;height:32px;background:linear-gradient(135deg,var(--teal),var(--gold));border-radius:8px;display:flex;align-items:center;justify-content:center}
+.footer-logo-mark svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.footer-brand-name{font-size:16px;font-weight:700;color:#fff}
+.footer-tagline{font-size:13px;color:rgba(255,255,255,0.35);line-height:1.65;margin-bottom:14px;max-width:220px}
+.footer-email{font-size:13px;color:var(--teal-light)}
+.footer-col h5{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,0.3);margin-bottom:18px}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:10px}
+.footer-col a{font-size:13px;color:rgba(255,255,255,0.5);text-decoration:none;transition:color .2s}
+.footer-col a:hover{color:#fff}
+.footer-bottom{padding-top:28px;display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.25)}
+
+/* ── UTILS ── */
+.svg-icon{display:inline-block;vertical-align:middle}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="36" height="36" rx="9" fill="url(#ng)"/>
+      <path d="M10 22l8-10 8 10" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <defs><linearGradient id="ng" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#045d63"/><stop offset="1" stop-color="#f7ab42"/></linearGradient></defs>
+    </svg>
+    <span class="nav-brand">Finance Lobby</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">Solutions</a></li>
+    <li><a href="#">Pricing</a></li>
+    <li><a href="#">Resources</a></li>
+    <li><a href="#">Company</a></li>
+    <li><a href="#">Blog</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-login">Log In</button>
+    <button class="btn-nav">Get Started</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-blob1"></div>
+  <div class="hero-blob2"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow"><div class="eyebrow-dot"></div>The CRE Financing Marketplace</div>
+      <h1>Where the Next Era<br>of <span>CRE</span> Begins.</h1>
+      <p class="hero-sub">Capital meets opportunity inside a modern marketplace built for clarity, speed, and trusted execution.</p>
+      <div class="hero-ctas">
+        <a href="#" class="btn-primary-lg">Sign Up for Free
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#" class="btn-ghost-lg">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5,3 19,12 5,21"/></svg>
+          See How It Works
+        </a>
+      </div>
+      <p class="hero-micro">No credit card required. Post your first deal in under a minute.</p>
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-num">$40B+</div><div class="hstat-label">Deals Transacted</div></div>
+        <div class="hstat"><div class="hstat-num">10,500+</div><div class="hstat-label">Lenders on Platform</div></div>
+        <div class="hstat"><div class="hstat-num">50</div><div class="hstat-label">States Covered</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-float">
+        <div class="hcf-label">First Quote In</div>
+        <div class="hcf-val">70 min</div>
+        <div class="hcf-sub">Average across all deals</div>
+      </div>
+      <div class="hero-card-main">
+        <div class="hcard-header"><span class="hcard-title">Active Deal — Los Angeles, CA</span><span class="hcard-badge">Live</span></div>
+        <div class="hcard-row"><span class="hcard-row-label">Loan Amount</span><span class="hcard-row-val">$5,500,000</span></div>
+        <div class="hcard-row"><span class="hcard-row-label">Property Type</span><span class="hcard-row-val">Multifamily</span></div>
+        <div class="hcard-row"><span class="hcard-row-label">Loan Type</span><span class="hcard-row-val">Bridge</span></div>
+        <div class="hcard-row"><span class="hcard-row-label">Lenders Matched</span><span class="hcard-row-val val-teal">7 Quotes</span></div>
+        <div class="hcard-row"><span class="hcard-row-label">Status</span><span class="hcard-row-val val-gold">In Review</span></div>
+      </div>
+      <div class="hero-card-float2">
+        <div class="hcf2-label">Quotes Received</div>
+        <div class="hcf2-val">7 in 24h</div>
+        <div class="hcf2-sub">Per deal on average</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="sec">
+    <div class="sec-eyebrow">How It Works</div>
+    <h2 class="sec-h2">Submit Once. Get Matched. Close Faster.</h2>
+    <p class="sec-sub">A simple three-step process from deal submission to closing.</p>
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num-wrap"><div class="step-num">1</div><span class="step-num-label">Step One</span></div>
+        <h3>Submit Your Deal Once</h3>
+        <p>Post your deal in under a minute. No reformatting. No lender-specific packages. No repeat outreach. One clean submission reaches every relevant lender.</p>
+        <div class="step-mockup">
+          <div class="sm-bar"><div class="sm-dot r"></div><div class="sm-dot y"></div><div class="sm-dot g"></div><span class="sm-url">app.financelobby.com/deal</span></div>
+          <div class="sm-line t" style="width:70%"></div><div class="sm-line" style="width:85%"></div><div class="sm-line" style="width:55%"></div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num-wrap"><div class="step-num">2</div><span class="step-num-label">Step Two</span></div>
+        <h3>Get Matched With the Right Lenders</h3>
+        <p>Our intelligent matching engine connects your deal to lenders based on real underwriting criteria: property type, loan size, location. No mass emails. No guesswork.</p>
+        <div class="step-mockup">
+          <div class="sm-bar"><div class="sm-dot r"></div><div class="sm-dot y"></div><div class="sm-dot g"></div><span class="sm-url">app.financelobby.com/deals</span></div>
+          <div class="sm-line t" style="width:60%"></div><div class="sm-line" style="width:90%"></div><div class="sm-line" style="width:75%"></div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num-wrap"><div class="step-num">3</div><span class="step-num-label">Step Three</span></div>
+        <h3>Track Everything in One Place</h3>
+        <p>Messages, quotes, and deal status stay visible to every party. Deals don't go dark. Momentum doesn't die. You close.</p>
+        <div class="step-mockup">
+          <div class="sm-bar"><div class="sm-dot r"></div><div class="sm-dot y"></div><div class="sm-dot g"></div><span class="sm-url">app.financelobby.com/worksheet</span></div>
+          <div class="sm-line t" style="width:80%"></div><div class="sm-line" style="width:65%"></div><div class="sm-line" style="width:90%"></div>
+        </div>
+      </div>
+    </div>
+    <div class="how-stats-row">
+      <div class="how-stat"><div class="how-stat-num">70 min</div><div class="how-stat-label">Avg. Time to First Quote</div></div>
+      <div class="how-stat"><div class="how-stat-num">7 Quotes</div><div class="how-stat-label">Per Deal in 24 Hours</div></div>
+      <div class="how-stat"><div class="how-stat-num">1 Minute</div><div class="how-stat-label">To Post a Deal</div></div>
+    </div>
+    <div class="how-cta"><a href="#" class="btn-primary-lg">Start Submitting Deals Today <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+  </div>
+</section>
+
+<!-- PRESS -->
+<section class="press">
+  <div class="press-label">As Featured In</div>
+  <div class="press-logos">
+    <div class="press-logo">Yahoo<span style="font-weight:900">finance</span></div>
+    <div class="press-logo">NASDAQ</div>
+    <div class="press-logo" style="font-style:italic;font-weight:500">Associated Press</div>
+    <div class="press-logo">GLOBEST</div>
+    <div class="press-logo">South Florida<span style="font-weight:400"> Business Journal</span></div>
+  </div>
+</section>
+
+<!-- TARGETS -->
+<section class="targets">
+  <div class="targets-blob"></div>
+  <div class="sec">
+    <div class="sec-eyebrow">Built for Every Side of the Deal</div>
+    <h2 class="sec-h2" style="color:#fff">Whether You Submit Deals, Fund Them,<br>or Need Financing. We Built This for You.</h2>
+    <p class="sec-sub">Finance Lobby serves every role in the CRE financing process.</p>
+    <div class="target-cards">
+      <div class="tcard">
+        <div class="tcard-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
+        <div class="tcard-label">For Brokers</div>
+        <h3>Close More Deals Without Chasing Lenders.</h3>
+        <p>Finance Lobby helps you submit cleaner deals, reach the right lenders faster, and keep momentum through closing.</p>
+        <div class="tcard-divider"></div>
+        <ul class="tcard-features">
+          <li><span class="tcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Single deal submission, no reformatting</li>
+          <li><span class="tcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Intelligent matching to 10,500+ lenders</li>
+          <li><span class="tcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Real-time deal status and messaging</li>
+          <li><span class="tcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Higher close rates, less chasing</li>
+        </ul>
+        <button class="btn-teal-outline">Get Started as a Broker</button>
+      </div>
+      <div class="tcard featured">
+        <div class="tcard-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <div class="tcard-label">For Borrowers</div>
+        <h3>Get Financing Without the Black Box.</h3>
+        <p>Compare real options, understand terms clearly, and move forward faster without endless back-and-forth.</p>
+        <div class="tcard-divider"></div>
+        <ul class="tcard-features">
+          <li><span class="tcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Compare rates from multiple lenders at once</li>
+          <li><span class="tcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Faster approvals with pre-qualified matches</li>
+          <li><span class="tcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Full transparency from start to close</li>
+        </ul>
+        <button class="btn-teal-fill">Get Started as a Borrower</button>
+      </div>
+      <div class="tcard">
+        <div class="tcard-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <div class="tcard-label">For Lenders</div>
+        <h3>Spend Time Underwriting, Not Filtering.</h3>
+        <p>Receive verified deals that match your criteria so your team can focus on closing, not sorting submissions.</p>
+        <div class="tcard-divider"></div>
+        <ul class="tcard-features">
+          <li><span class="tcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Pre-qualified deal flow matched to your appetite</li>
+          <li><span class="tcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Smart filtering by property type, size and location</li>
+          <li><span class="tcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Faster processing with structured data</li>
+          <li><span class="tcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Direct broker and borrower messaging</li>
+        </ul>
+        <button class="btn-teal-outline">Get Started as a Lender</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHTS -->
+<section class="highlights">
+  <div class="sec">
+    <div class="hl-intro">
+      <div class="sec-eyebrow">Why Finance Lobby</div>
+      <h2 class="sec-h2">CRE Financing Was Broken.<br>We Fixed It.</h2>
+      <p>Cold calls. Fragmented networks. Hours of outreach with no guarantee you are reaching the right people. Finance Lobby ends that — intelligently connecting every side of the deal so everyone wins.</p>
+    </div>
+    <div class="hl-cards-row">
+      <div class="hl-card">
+        <div class="hl-card-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <h4>Built for Speed</h4>
+        <p>First quote in 70 minutes. 7 quotes per deal within 24 hours. The platform keeps your deals moving, always.</p>
+      </div>
+      <div class="hl-card">
+        <div class="hl-card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div>
+        <h4>Precision Matching</h4>
+        <p>Our algorithm routes your deal to lenders whose criteria align so every response is a real opportunity.</p>
+      </div>
+      <div class="hl-card">
+        <div class="hl-card-icon"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h4>Full Transparency</h4>
+        <p>Every party sees the same deal in real time. No information gaps. No deals going dark. Everyone moves together.</p>
+      </div>
+      <div class="hl-card">
+        <div class="hl-card-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h4>Trusted and Verified</h4>
+        <p>Every lender is vetted. Every deal is encrypted. Bank-level security. Industry-level trust.</p>
+      </div>
+    </div>
+    <div class="hl-stat-row">
+      <div class="hl-stat-card">
+        <div class="hl-stat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <div class="hl-stat-text"><strong>80%+</strong><span>of US FDIC banks active on the platform</span></div>
+      </div>
+      <div class="hl-stat-card">
+        <div class="hl-stat-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <div class="hl-stat-text"><strong>$40B+</strong><span>in deals transacted to date</span></div>
+      </div>
+      <div class="hl-stat-card light">
+        <div class="hl-stat-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="hl-stat-text"><strong>10,500+</strong><span>verified lenders on the platform</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing">
+  <div class="sec">
+    <div class="sec-eyebrow">Pricing</div>
+    <h2 class="sec-h2">The Plan That Fits Where You Are Today.</h2>
+    <p class="sec-sub">Whether you submit deals or fund them, Finance Lobby grows with your operation.</p>
+    <div class="pricing-cards">
+      <div class="pcard">
+        <div class="pcard-plan">Pro</div>
+        <div class="pcard-price">$2,388<span class="pcard-period">/year</span></div>
+        <p class="pcard-desc">For active borrowers and business owners managing up to 10 properties.</p>
+        <button class="btn-p-outline">Get Started</button>
+        <div class="pcard-divider"></div>
+        <div class="pcard-feat-label">Features</div>
+        <ul class="pcard-feats">
+          <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Up to 10 properties</li>
+          <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>1 user seat included</li>
+          <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Email support</li>
+        </ul>
+      </div>
+      <div class="pcard featured">
+        <div class="pcard-plan" style="color:#64748b">Featured Plan</div>
+        <div class="pcard-badge">Most Popular</div>
+        <div class="pcard-price" style="color:#0d1f22">$999<span class="pcard-period" style="color:#64748b">/yr/entity</span></div>
+        <p class="pcard-desc" style="color:#64748b">For mid-size lenders seeking fast, simple access to SBA-ready deals.</p>
+        <button class="btn-p-fill">Get Started</button>
+        <div class="pcard-divider" style="background:#e2e8f0"></div>
+        <div class="pcard-feat-label" style="color:#94a3b8">Features</div>
+        <ul class="pcard-feats">
+          <li style="color:#475569;border-bottom-color:#f1f5f9"><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Strong lead guarantee</li>
+          <li style="color:#475569;border-bottom-color:#f1f5f9"><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Unlimited leads for 6 months</li>
+          <li style="color:#475569;border-bottom-color:#f1f5f9"><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Priority support</li>
+        </ul>
+      </div>
+      <div class="pcard">
+        <div class="pcard-plan">Enterprise</div>
+        <div class="pcard-price">Custom<span class="pcard-period" style="font-size:14px"> Pricing</span></div>
+        <p class="pcard-desc">For brokers and lenders managing multiple origination channels.</p>
+        <button class="btn-p-outline">Get Started</button>
+        <div class="pcard-divider"></div>
+        <div class="pcard-feat-label">Features</div>
+        <ul class="pcard-feats">
+          <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>CRM integration</li>
+          <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Deal stacking and analytics</li>
+          <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Efficient email routing</li>
+          <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Dedicated support</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews">
+  <div class="sec">
+    <div class="sec-eyebrow">Real People. Real Deals. Real Results.</div>
+    <h2 class="sec-h2">Trusted by Brokers, Lenders and Borrowers Nationwide</h2>
+    <div class="reviews-badge"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>80%+ of US FDIC banks active on the platform</div>
+    <div class="reviews-grid">
+      <div class="rcard dark">
+        <div class="rcard-company">Sullivan Bank</div>
+        <div class="rcard-stars"><svg class="star dk" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg><svg class="star dk" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg><svg class="star dk" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg><svg class="star dk" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg><svg class="star dk" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></div>
+        <p class="rcard-quote">"The process was easy and user friendly. The customer service was excellent. I look forward to finding more deals we can work on together."</p>
+        <div class="rcard-author">Jeff Sullivan</div>
+        <div class="rcard-role">Business Development</div>
+      </div>
+      <div class="rcard stat-card">
+        <div class="rcard-stat-num">$40B+</div>
+        <div class="rcard-stat-label">In deals transacted through the platform</div>
+      </div>
+      <div class="rcard gold">
+        <div class="rcard-company" style="color:var(--amber)">Citizens Bank</div>
+        <div class="rcard-stars"><svg class="star" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg><svg class="star" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg><svg class="star" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg><svg class="star" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg><svg class="star" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></div>
+        <p class="rcard-quote dark">"Very easy to use and covered all aspects. I am excited to work more with Finance Lobby and finding deals we can help with."</p>
+        <div class="rcard-author dark">Joseph DeMayo</div>
+        <div class="rcard-role dark">VP, Relationship Manager</div>
+      </div>
+    </div>
+    <div class="reviews-grid2">
+      <div class="rcard light">
+        <div class="rcard-company">DCM Lending Group</div>
+        <div class="rcard-stars"><svg class="star" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg><svg class="star" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg><svg class="star" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg><svg class="star" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg><svg class="star" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></div>
+        <p class="rcard-quote dark">"The process went really well. I met a good lender I would like to use again. Overall, it worked out well."</p>
+        <div class="rcard-author dark">Damien Brayboy</div>
+        <div class="rcard-role dark">Partner / Senior Lending Advisor</div>
+      </div>
+      <div class="rcard light">
+        <div class="rcard-company">The Fountain Trust</div>
+        <div class="rcard-stars"><svg class="star" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg><svg class="star" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg><svg class="star" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg><svg class="star" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg><svg class="star" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></div>
+        <p class="rcard-quote dark">"Your service is excellent. Everything was laid out nicely and easy to use. I look forward to working together on many more deals."</p>
+        <div class="rcard-author dark">Adam Sexton</div>
+        <div class="rcard-role dark">Loan Officer</div>
+      </div>
+      <div class="rcard dark">
+        <div class="rcard-company">Finance Lobby User</div>
+        <div class="rcard-stars"><svg class="star dk" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg><svg class="star dk" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg><svg class="star dk" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg><svg class="star dk" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg><svg class="star dk" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></div>
+        <p class="rcard-quote">"Now I use Finance Lobby to price my loans. It is the best tool I have found and I get responses within a few hours."</p>
+        <div class="rcard-author">Miguel Planas</div>
+        <div class="rcard-role">Commercial Mortgage Broker</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="final-cta-inner">
+    <div class="cta-blob1"></div>
+    <div class="cta-blob2"></div>
+    <div class="cta-grid-lines"></div>
+    <div class="cta-eyebrow">Ready to Start</div>
+    <h2>Your Next Deal<br>Starts <span>Here.</span></h2>
+    <p>Join the platform that is changing how commercial real estate deals get funded. Post your first deal in one minute and have your first quote before the hour is up.</p>
+    <div class="final-cta-btns">
+      <button class="btn-cta-white">Get Started Free Today
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <button class="btn-cta-ghost">Book a Demo</button>
+    </div>
+    <p class="final-micro">Free to join · No credit card required · First quote in as little as 70 minutes</p>
+    <div class="cta-trust">
+      <div class="cta-trust-item"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Bank-level security</div>
+      <div class="cta-trust-item"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>10,500+ verified lenders</div>
+      <div class="cta-trust-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>80%+ of US FDIC banks</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section class="resources">
+  <div class="sec">
+    <div class="sec-eyebrow">Helpful Resources</div>
+    <h2 class="sec-h2">Everything You Need to Move Smarter.</h2>
+    <div class="res-cards">
+      <div class="res-card">
+        <div class="res-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h4>Mortgage Calculator</h4>
+        <p>Run the numbers before you submit your deal.</p>
+        <div class="res-arrow">Explore <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+      <div class="res-card">
+        <div class="res-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <h4>Interest Rates</h4>
+        <p>Stay current on commercial loan rates nationwide.</p>
+        <div class="res-arrow">Explore <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+      <div class="res-card">
+        <div class="res-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></div>
+        <h4>FAQ</h4>
+        <p>Quick answers to the most common questions.</p>
+        <div class="res-arrow">Explore <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+      <div class="res-card">
+        <div class="res-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <h4>Blog</h4>
+        <p>Insights, best practices, and CRE market intelligence.</p>
+        <div class="res-arrow">Explore <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">
+        <div class="footer-logo-mark"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <span class="footer-brand-name">Finance Lobby</span>
+      </div>
+      <p class="footer-tagline">From deal submission to closing, effortlessly.</p>
+      <div class="footer-email">info@financelobby.com</div>
+    </div>
+    <div class="footer-col"><h5>Product</h5><ul><li><a href="#">How It Works</a></li><li><a href="#">Pricing</a></li><li><a href="#">Testimonials</a></li><li><a href="#">FAQ</a></li></ul></div>
+    <div class="footer-col"><h5>Company</h5><ul><li><a href="#">Contact</a></li><li><a href="#">Book a Demo</a></li></ul></div>
+    <div class="footer-col"><h5>Legal</h5><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span class="footer-copy">© 2026 Finance Lobby. All rights reserved.</span></div>
+</footer>
+
+</body>
+</html>
